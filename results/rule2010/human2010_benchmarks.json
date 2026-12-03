@@ -1,0 +1,262 @@
+{
+  "AstraUF_vs_ebrahim_50ms": {
+    "botA": "gpt-6-astra-ultra-fast.cpp",
+    "botB": "ebrahim_50ms.cpp",
+    "time_s": 52.1,
+    "1v1": {
+      "games": 40,
+      "W": 16,
+      "D": 16,
+      "L": 8,
+      "headon_draws": 16,
+      "scoreA": 0.6,
+      "elo": 70.4,
+      "cpuA_avg": 26.87,
+      "cpuA_max": 42.06,
+      "toA": 0,
+      "cpuB_avg": 43.08,
+      "cpuB_max": 51.32,
+      "toB": 2
+    }
+  },
+  "AstraUF_vs_grogers_50ms": {
+    "botA": "gpt-6-astra-ultra-fast.cpp",
+    "botB": "grogers_50ms.cpp",
+    "time_s": 56.9,
+    "1v1": {
+      "games": 40,
+      "W": 10,
+      "D": 15,
+      "L": 15,
+      "headon_draws": 15,
+      "scoreA": 0.4375,
+      "elo": -43.7,
+      "cpuA_avg": 26.83,
+      "cpuA_max": 42.05,
+      "toA": 0,
+      "cpuB_avg": 42.75,
+      "cpuB_max": 55.17,
+      "toB": 46
+    }
+  },
+  "sparring_hard_vs_a1k0n_50ms": {
+    "botA": "sparring_hard",
+    "botB": "a1k0n_50ms.cpp",
+    "time_s": 36.6,
+    "1v1": {
+      "games": 40,
+      "W": 4,
+      "D": 16,
+      "L": 20,
+      "headon_draws": 14,
+      "scoreA": 0.3,
+      "elo": -147.2,
+      "cpuA_avg": 5.35,
+      "cpuA_max": 8.31,
+      "toA": 0,
+      "cpuB_avg": 39.44,
+      "cpuB_max": 46.61,
+      "toB": 0
+    }
+  },
+  "TronZero-2010-Nash_vs_a1k0n_50ms": {
+    "botA": "tronzero_2010_nash_avx512.cpp",
+    "botB": "a1k0n_50ms.cpp",
+    "time_s": 98.8,
+    "1v1": {
+      "games": 80,
+      "W": 47,
+      "D": 26,
+      "L": 7,
+      "headon_draws": 23,
+      "scoreA": 0.75,
+      "elo": 190.8,
+      "cpuA_avg": 26.75,
+      "cpuA_max": 41.15,
+      "toA": 0,
+      "cpuB_avg": 38.86,
+      "cpuB_max": 46.63,
+      "toB": 0
+    }
+  },
+  "TronZero-2010-Pure_vs_a1k0n_50ms": {
+    "botA": "tronzero_2010_pure.cpp",
+    "botB": "a1k0n_50ms.cpp",
+    "time_s": 41.4,
+    "1v1": {
+      "games": 40,
+      "W": 6,
+      "D": 5,
+      "L": 29,
+      "headon_draws": 5,
+      "scoreA": 0.2125,
+      "elo": -227.6,
+      "cpuA_avg": 0.04,
+      "cpuA_max": 0.08,
+      "toA": 0,
+      "cpuB_avg": 38.52,
+      "cpuB_max": 46.66,
+      "toB": 0
+    }
+  },
+  "TronZero-2010-Pure_vs_ebrahim_50ms": {
+    "botA": "tronzero_2010_pure.cpp",
+    "botB": "ebrahim_50ms.cpp",
+    "time_s": 44.5,
+    "1v1": {
+      "games": 40,
+      "W": 16,
+      "D": 1,
+      "L": 23,
+      "headon_draws": 1,
+      "scoreA": 0.4125,
+      "elo": -61.4,
+      "cpuA_avg": 0.04,
+      "cpuA_max": 0.11,
+      "toA": 0,
+      "cpuB_avg": 41.5,
+      "cpuB_max": 61.33,
+      "toB": 1
+    }
+  },
+  "TronZero-2010_1000ms_vs_a1k0n_1000ms": {
+    "botA": "tronzero_2010_1000ms.cpp",
+    "botB": "a1k0n_1000ms.cpp",
+    "time_s": 439.9,
+    "1v1": {
+      "games": 24,
+      "W": 10,
+      "D": 10,
+      "L": 4,
+      "headon_draws": 9,
+      "scoreA": 0.625,
+      "elo": 88.7,
+      "cpuA_avg": 618.31,
+      "cpuA_max": 943.62,
+      "toA": 1583,
+      "cpuB_avg": 793.81,
+      "cpuB_max": 946.05,
+      "toB": 1948
+    }
+  },
+  "TronZero-2010_50ms_vs_a1k0n_1000ms": {
+    "botA": "tronzero_2010_avx512.cpp",
+    "botB": "a1k0n_1000ms.cpp",
+    "time_s": 218.7,
+    "1v1": {
+      "games": 16,
+      "W": 4,
+      "D": 7,
+      "L": 5,
+      "headon_draws": 6,
+      "scoreA": 0.4688,
+      "elo": -21.7,
+      "cpuA_avg": 27.66,
+      "cpuA_max": 41.13,
+      "toA": 0,
+      "cpuB_avg": 758.96,
+      "cpuB_max": 946.38,
+      "toB": 1197
+    }
+  },
+  "TronZero-2010_50ms_vs_a1k0n_250ms": {
+    "botA": "tronzero_2010_avx512.cpp",
+    "botB": "a1k0n_250ms.cpp",
+    "time_s": 77.3,
+    "1v1": {
+      "games": 24,
+      "W": 13,
+      "D": 8,
+      "L": 3,
+      "headon_draws": 7,
+      "scoreA": 0.7083,
+      "elo": 154.1,
+      "cpuA_avg": 26.44,
+      "cpuA_max": 41.31,
+      "toA": 0,
+      "cpuB_avg": 192.05,
+      "cpuB_max": 249.47,
+      "toB": 1863
+    }
+  },
+  "TronZero-2010_vs_a1k0n_50ms": {
+    "botA": "tronzero_2010_avx512.cpp",
+    "botB": "a1k0n_50ms.cpp",
+    "time_s": 106.7,
+    "1v1": {
+      "games": 80,
+      "W": 59,
+      "D": 13,
+      "L": 8,
+      "headon_draws": 12,
+      "scoreA": 0.8187,
+      "elo": 261.9,
+      "cpuA_avg": 25.29,
+      "cpuA_max": 42.44,
+      "toA": 0,
+      "cpuB_avg": 38.99,
+      "cpuB_max": 46.61,
+      "toB": 0
+    }
+  },
+  "TronZero-2010_vs_ebrahim_50ms": {
+    "botA": "tronzero_2010_avx512.cpp",
+    "botB": "ebrahim_50ms.cpp",
+    "time_s": 54.3,
+    "1v1": {
+      "games": 40,
+      "W": 28,
+      "D": 11,
+      "L": 1,
+      "headon_draws": 10,
+      "scoreA": 0.8375,
+      "elo": 284.9,
+      "cpuA_avg": 25.28,
+      "cpuA_max": 41.24,
+      "toA": 0,
+      "cpuB_avg": 42.75,
+      "cpuB_max": 46.7,
+      "toB": 0
+    }
+  },
+  "TronZero-2010_vs_grogers_50ms": {
+    "botA": "tronzero_2010_avx512.cpp",
+    "botB": "grogers_50ms.cpp",
+    "time_s": 61.3,
+    "1v1": {
+      "games": 40,
+      "W": 30,
+      "D": 5,
+      "L": 5,
+      "headon_draws": 4,
+      "scoreA": 0.8125,
+      "elo": 254.7,
+      "cpuA_avg": 22.87,
+      "cpuA_max": 41.15,
+      "toA": 0,
+      "cpuB_avg": 40.07,
+      "cpuB_max": 56.76,
+      "toB": 49
+    }
+  },
+  "TronZero-v1_vs_a1k0n_50ms": {
+    "botA": "tronzero_rl13_avx512.cpp",
+    "botB": "a1k0n_50ms.cpp",
+    "time_s": 51.4,
+    "1v1": {
+      "games": 40,
+      "W": 14,
+      "D": 16,
+      "L": 10,
+      "headon_draws": 15,
+      "scoreA": 0.55,
+      "elo": 34.9,
+      "cpuA_avg": 27.72,
+      "cpuA_max": 41.15,
+      "toA": 0,
+      "cpuB_avg": 40.81,
+      "cpuB_max": 46.63,
+      "toB": 0
+    }
+  }
+}

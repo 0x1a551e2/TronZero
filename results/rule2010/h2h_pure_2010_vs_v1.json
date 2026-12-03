@@ -1,0 +1,25 @@
+{
+  "botA": "tronzero_2010_pure.cpp",
+  "botB": "tronzero_rl13_avx512_pure.cpp",
+  "time_s": 1.5,
+  "1v1": {
+    "games": 120,
+    "W": 39,
+    "D": 24,
+    "L": 57,
+    "headon_draws": 16,
+    "scoreA": 0.425,
+    "elo": -52.5,
+    "cpuA_avg": 0.02,
+    "cpuA_max": 0.07,
+    "toA": 0,
+    "cpuB_avg": 0.02,
+    "cpuB_max": 0.08,
+    "toB": 0
+  },
+  "4p": {
+    "games": 32,
+    "scoreA": 0.5026,
+    "scoreB": 0.4974
+  }
+}

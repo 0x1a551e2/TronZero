@@ -1,0 +1,185 @@
+{
+  "time_s": 312.2,
+  "games": 400,
+  "ranking": [
+    {
+      "bot": "TronZero-v1",
+      "elo_2010": 288.7,
+      "W": 117,
+      "D": 24,
+      "L": 19
+    },
+    {
+      "bot": "TronZero-2010",
+      "elo_2010": 269.7,
+      "W": 99,
+      "D": 53,
+      "L": 8
+    },
+    {
+      "bot": "sparring_hard",
+      "elo_2010": 0.0,
+      "W": 58,
+      "D": 21,
+      "L": 81
+    },
+    {
+      "bot": "AstraUF",
+      "elo_2010": -106.0,
+      "W": 40,
+      "D": 11,
+      "L": 109
+    },
+    {
+      "bot": "DSNew",
+      "elo_2010": -176.1,
+      "W": 26,
+      "D": 11,
+      "L": 123
+    }
+  ],
+  "wdl": {
+    "TronZero-2010": {
+      "TronZero-v1": [
+        12,
+        22,
+        6
+      ],
+      "AstraUF": [
+        32,
+        8,
+        0
+      ],
+      "DSNew": [
+        31,
+        9,
+        0
+      ],
+      "sparring_hard": [
+        24,
+        14,
+        2
+      ]
+    },
+    "TronZero-v1": {
+      "TronZero-2010": [
+        6,
+        22,
+        12
+      ],
+      "AstraUF": [
+        39,
+        0,
+        1
+      ],
+      "DSNew": [
+        38,
+        0,
+        2
+      ],
+      "sparring_hard": [
+        34,
+        2,
+        4
+      ]
+    },
+    "AstraUF": {
+      "TronZero-2010": [
+        0,
+        8,
+        32
+      ],
+      "TronZero-v1": [
+        1,
+        0,
+        39
+      ],
+      "DSNew": [
+        24,
+        0,
+        16
+      ],
+      "sparring_hard": [
+        15,
+        3,
+        22
+      ]
+    },
+    "DSNew": {
+      "TronZero-2010": [
+        0,
+        9,
+        31
+      ],
+      "TronZero-v1": [
+        2,
+        0,
+        38
+      ],
+      "AstraUF": [
+        16,
+        0,
+        24
+      ],
+      "sparring_hard": [
+        8,
+        2,
+        30
+      ]
+    },
+    "sparring_hard": {
+      "TronZero-2010": [
+        2,
+        14,
+        24
+      ],
+      "TronZero-v1": [
+        4,
+        2,
+        34
+      ],
+      "AstraUF": [
+        22,
+        3,
+        15
+      ],
+      "DSNew": [
+        30,
+        2,
+        8
+      ]
+    }
+  },
+  "headon_draws": {
+    "TronZero-2010": {
+      "TronZero-v1": 21,
+      "AstraUF": 8,
+      "DSNew": 9,
+      "sparring_hard": 14
+    },
+    "TronZero-v1": {
+      "TronZero-2010": 21,
+      "AstraUF": 0,
+      "DSNew": 0,
+      "sparring_hard": 2
+    },
+    "AstraUF": {
+      "TronZero-2010": 8,
+      "TronZero-v1": 0,
+      "DSNew": 0,
+      "sparring_hard": 3
+    },
+    "DSNew": {
+      "TronZero-2010": 9,
+      "TronZero-v1": 0,
+      "AstraUF": 0,
+      "sparring_hard": 1
+    },
+    "sparring_hard": {
+      "TronZero-2010": 14,
+      "TronZero-v1": 2,
+      "AstraUF": 3,
+      "DSNew": 1
+    }
+  }
+}

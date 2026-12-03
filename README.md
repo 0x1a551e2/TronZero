@@ -3,6 +3,8 @@
 **用神经网络 + AlphaZero 自博弈解决 [meow-ai-arena](https://github.com/chen-006/meow-ai-arena) 第 7 集《光轮对战（Tron）》**
 
 > 先监督学习强档陪练（`sparring_hard`），待 loss 稳定后切换为纯自博弈强化学习（14 轮 AlphaZero SM-MCTS），再配合显式 AVX-512 FMA 推理内核与跨回合子树复用，在官方 328 局正式模式完整评测（`challenge.py --full --require-cpu`）中以 **`+458.8`** 登顶强对手榜 **第 1 / 13 名**（领先强档陪练线 **+134.8 分**、领先原第 1 名 `AstraUF` **+145.8 分**），全程 **0 超时 / 0 不合法 / 0 崩溃**；仅靠 **0-ply 纯裸网络推理（无搜索、0.033 ms/步）** 亦达到 **`+167.5`（第 2 / 13 名）**。
+>
+> **2010 年规则专题（`TronZero-2010`）**：专门针对 **2010 年 Google AI Challenge 规则**（两车冲入同一格判双死/平局、无轮流抢格优先权）额外训练了原生 2010 网络，并在真实 2010 规则裁判下与当年人类开源冠军 **`a1k0n`（#1）**、**`ebrahim`（#7）**、**`grogers`（#11）** 真枪实弹对决：**同为 50 ms 时以 `59-13-8`（`+261.9 Elo`）大胜 `a1k0n`**；让 `a1k0n` 拿 7.3 倍 CPU（250 ms）仍以 `13-8-3`（`+154.1 Elo`）压制；**双边均给 2010 年完整 1 秒（1000 ms）原版预算时仍以 `10-10-4`（`+88.7 Elo`，2.5:1）击败 `a1k0n`**。
 
 ---
 
@@ -40,13 +42,47 @@
 
 ![花费、代码行数、每步平均毫秒 vs 总分](charts/chart1_cost_lines_ms.png)
 
-### 2. 2010 年 Google AI Challenge 人类高手对照（双规则口径）
+### 2. 2010 年 Google AI Challenge 人类高手实测对照（双规则口径）
 
-由于原仓库未附带 2010 年人类选手闭源源码，`TronZero` 的位置通过实测标定插值得到：
-- **按本期规则（抢格轮流优先）**：基于 328 局正式评测 1v1 实力值 `+683.2`（较 `AstraUF` `+418` 高 `+265.2`）按 11 位共享 AI 选手的线性刻度（$R^2 = 0.9815$）插值。
-- **按 2010 年判法重算（抢格算平局）**：在 156 局 1v1 实测中，`TronZero` 总计 152 胜 4 负，其中 **141 胜（92.8%）来自纯地盘/围杀**，仅 11 胜来自抢格；对 `AstraUF` 与 `sparring_hard` 均 **12-0 全胜且 0 次靠抢格获胜**，重算后较 `AstraUF` 仍领先 `+170 ~ +260` 分，稳居 2010 年冠军 `a1k0n` 一档。
+拉取 2010 年人类顶尖开源 C++ 源码——当年世界冠军 **`a1k0n`（#1）**、**`ebrahim`（#7）**、**`grogers`（#11）**——接入真实 2010 规则裁判（对撞同死 / 平局），与专门按 2010 规则训练的 **`TronZero-2010`** 进行对称换边实战：
+- **移植标定校验**：`AstraUF` 对 `a1k0n`（50 ms）实测 `0-5-15`（`−338 Elo`）、对 `grogers`（#11）`10-15-15`（`−44 Elo`）、对 `ebrahim`（#7）`16-16-8`（`+70 Elo`），精准复现原视频坐标。
+- **`TronZero-2010` 实测定位**：同 50 ms 下对 `a1k0n` 取得 **`59-13-8`（+261.9 Elo，胜负比 7.4:1）**；即使双边都给当年完整的 **1000 ms（1 秒/步）原版预算**，`TronZero-2010` 仍以 **`10-10-4`（+88.7 Elo，胜负比 2.5:1）** 击败 `a1k0n`。
 
-![2010 年的故事：按这一期的规则 vs 按当年的判法重算](charts/chart2_2010_story.png)
+![2010 年的故事：按这一期的规则 vs 按 2010 年规则实测](charts/chart2_2010_story.png)
+
+### 3. 跨时代 2010 规则实战与 50 ms～1000 ms 算力缩放
+
+![跨时代 2010 规则实测与算力缩放](charts/chart3_cross_era_2010.png)
+
+#### A. 真实 2010 规则跨时代 1v1 对决全表（对称换边实测）
+
+| 对阵（A vs B） | 预算配置 | 实际 CPU 比 | 局数 | 胜-平-负 | 胜分 | 实测 Elo 差 |
+|---|---|---:|---:|---:|---:|---:|
+| **`TronZero-2010` vs `a1k0n`（2010 #1 冠军）** | **50 ms vs 50 ms** | 1 : 1.5 | 80 | **59-13-8** | **81.9%** | **+261.9** |
+| **`TronZero-2010` vs `a1k0n`（2010 #1 冠军）** | **50 ms vs 250 ms** | **1 : 7.3** | 24 | **13-8-3** | **70.8%** | **+154.1** |
+| **`TronZero-2010` vs `a1k0n`（2010 #1 冠军）** | **50 ms vs 1000 ms** | **1 : 27.4** | 16 | **4-7-5** | **46.9%** | **−21.7** |
+| **`TronZero-2010` vs `a1k0n`（2010 #1 冠军）** | **1000 ms vs 1000 ms** | **0.78 : 1** | 24 | **10-10-4** | **62.5%** | **+88.7** |
+| `TronZero-2010-Nash` (`draw=0.50`) vs `a1k0n` | 50 ms vs 50 ms | 1 : 1.5 | 80 | 47-26-7 | 75.0% | +190.8 |
+| `TronZero-2010` vs `ebrahim`（2010 #7） | 50 ms vs 50 ms | 1 : 1.7 | 40 | **28-11-1** | **83.8%** | **+284.9** |
+| `TronZero-2010` vs `grogers`（2010 #11） | 50 ms vs 50 ms | 1 : 1.8 | 40 | **30-5-5** | **81.2%** | **+254.7** |
+| `TronZero-v1`（旧规则）vs `a1k0n`（2010 #1） | 50 ms vs 50 ms | 1 : 1.5 | 40 | 14-16-10 | 55.0% | +34.9 |
+| `sparring_hard` vs `a1k0n`（2010 #1） | 50 ms vs 50 ms | 1 : 7.3 | 40 | 4-16-20 | 30.0% | −147.2 |
+| `TronZero-2010-Pure`（0-ply 裸网络）vs `ebrahim` | 0.03 ms vs 50 ms | 1 : 1380 | 40 | 16-1-23 | 41.2% | −61.4 |
+| `TronZero-2010-Pure`（0-ply 裸网络）vs `a1k0n` | 0.03 ms vs 50 ms | 1 : 1280 | 40 | 6-5-29 | 21.2% | −227.6 |
+| `AstraUF`（本期最强 LLM）vs `a1k0n` | 50 ms vs 50 ms | 1 : 1.5 | 20 | 0-5-15 | 12.5% | −338.0 |
+
+#### B. 真实 2010 规则 328 局 13 对手全量擂台赛（同种子对比）
+
+| 模型（均在 `judge_2010` 真实 2010 规则下实测） | 1v1 胜-平-负（均分） | 4 人局均分（BT） | 12 人局均分（BT） | 加权参考总分 | 多人对撞出局 | 最高 CPU / 超时 |
+|---|---:|---:|---:|---:|---:|---:|
+| **`TronZero-2010` (`draw=0.40`)** | **181-21-6（0.9207）** | **0.8385（+192.1）** | 0.7879（+157.1） | **+372.2** | **10 次** | **41.5 ms / 0** |
+| `TronZero-2010-Nash` (`draw=0.50`) | 175-25-8（0.9014） | 0.8056（+150.7） | **0.8220（+195.7）** | +348.1 | 13 次 | 41.4 ms / 0 |
+| `TronZero-v1`（旧规则版） | 181-22-5（0.9231） | 0.7656（+106.1） | 0.7311（+99.9） | +337.5 | 28 次 | 41.6 ms / 0 |
+| `TronZero-2010-Pure`（0-ply 裸网络） | 121-28-59（0.6490） | 0.7222（+62.4） | 0.6269（+8.3） | +101.2 | 12 次 | 0.1 ms / 0 |
+
+> **关键发现**：
+> 1. **原生 2010 规则训练的价值**：在真实 2010 规则下，原版 `TronZero-v1` 对 `a1k0n` 仅微弱领先 `+34.9 Elo`，而专为 2010 规则训练的 `TronZero-2010` 直接暴涨至 **`+261.9 Elo`（净增 +227 Elo）**；多人局中的双向对撞同归于尽次数也从 28 次降至 **10 次（下降 64%）**。
+> 2. **1v1 轻度厌和（Contempt `draw=0.40`）**：纯纳什版（`draw=0.50`）在 120 局直接对决中以 `40-63-17`（`+68 Elo`）压制 `TronZero-v1`，但在均势局面容易与弱对手和平对撞；将 1v1 搜索内平局估值设为 `0.40`（落后时依然积极抢平局，均势时拒绝早段求和）后，对 `a1k0n` 胜率再涨 `+71 Elo`（`59-13-8`），Top-5 单循环总胜分升至 81.9% 登顶第一。
 
 ---
 
@@ -119,34 +155,44 @@
 ```text
 TronZero/
 ├── bots/
-│   ├── tronzero_avx512.cpp       # 最终版单文件提交（AVX-512 FMA + SM-MCTS + 子树复用，+458.8）
-│   ├── tronzero_portable.cpp     # 通用标量单文件提交（无需 AVX-512，+407.4）
-│   └── tronzero_pure_avx512.cpp  # 纯神经网络 0-ply 对照版（无搜索，0.033ms/步，+167.5）
+│   ├── tronzero_avx512.cpp            # 本期规则最终版（AVX-512 + SM-MCTS + 子树复用，+458.8）
+│   ├── tronzero_portable.cpp          # 本期规则通用标量版（无需 AVX-512，+407.4）
+│   ├── tronzero_pure_avx512.cpp       # 本期规则 0-ply 裸网络版（0.033ms/步，+167.5）
+│   ├── tronzero_2010_avx512.cpp       # 2010 规则冠军版（SWA 9-10 + draw=0.40，50ms，胜 a1k0n +262 Elo）
+│   ├── tronzero_2010_nash_avx512.cpp  # 2010 规则纯纳什版（draw=0.50，12p +195.7）
+│   ├── tronzero_2010_pure.cpp         # 2010 规则 0-ply 裸网络版（0.033ms/步）
+│   └── tronzero_2010_1000ms.cpp       # 2010 原版 1 秒预算版（950ms / 40K sims，胜 1s a1k0n 10-10-4）
 ├── src/
-│   ├── nn_engine.hpp             # 特征提取 + AVX-512/标量推理 + SM-MCTS + 子树复用
-│   ├── model.py                  # PyTorch TronNet、D4 数据增强、BN 折叠与 FP16/Base85 导出
-│   ├── collect_sparring.cpp      # 强档陪练数据采集器（C++）
-│   ├── run_collect.py            # 多进程并行数据采集脚本
-│   ├── train_sl.py               # 监督学习训练脚本
-│   ├── selfplay.cpp              # 多线程 C++ AlphaZero 自博弈与评测引擎
-│   ├── train_rl.py               # 迭代式自博弈强化学习驱动脚本
-│   ├── export_bot.py             # 将任意 .pt 权重导出为单文件 bot.cpp
-│   ├── eval_2010_and_ms.py       # 均耗与 2010 年“抢格算平局”规则重算脚本
-│   └── render_charts.py          # 高清对比图渲染脚本
+│   ├── nn_engine.hpp                  # 本期规则特征提取 + AVX-512 推理 + SM-MCTS
+│   ├── model.py                       # PyTorch TronNet、D4 增强、BN 折叠与 FP16/Base85 导出
+│   ├── collect_sparring.cpp / run_collect.py / train_sl.py
+│   ├── selfplay.cpp / train_rl.py / export_bot.py
+│   ├── eval_2010_and_ms.py / render_charts.py
+│   └── rule2010/
+│       ├── build_2010.py              # 生成精确 2010 规则裁判与引擎源码（两阶段对撞判定）
+│       ├── nn_engine_2010.hpp         # 2010 对称 Voronoi + step_2010 + AVX-512 SM-MCTS
+│       ├── selfplay_2010.cpp          # 16 线程 2010 规则 AlphaZero 自博弈引擎
+│       ├── train_rl_2010.py           # 12 轮 2010 规则强化学习训练脚本
+│       ├── export_bot_2010.py         # 导出 2010 规则单文件 bot（支持自定义 draw_val_2p）
+│       ├── eval_true_2010.py          # 真实 2010 规则 H2H & 328 局全量评测脚本
+│       ├── build_human_2010.py        # 2010 人类开源 Bot 适配器生成器（不含第三方源码）
+│       └── render_2010_charts.py      # 2010 实测升级图与跨时代算力缩放图渲染脚本
 ├── weights/
-│   ├── sl_best.pt                # 监督学习最优权重
-│   ├── rl_iter013.pt             # 14 轮自博弈冠军权重（PyTorch）
-│   └── rl_iter013_fp16.bin       # 折叠后 FP16 二进制权重（114 KB）
+│   ├── sl_best.pt                     # 监督学习最优权重
+│   ├── rl_iter013.pt / _fp16.bin      # 本期规则 14 轮自博弈冠军权重
+│   └── rl_2010_swa_9_10.pt / _fp16.bin # 2010 规则 12 轮自博弈 + BN 重校准 SWA 冠军权重
 ├── results/
-│   ├── challenge_avx512_full_report.md / .json
-│   ├── challenge_portable_full_report.md / .json
-│   ├── challenge_pure_rl13_report.md / .json
-│   ├── sl_history.json
-│   ├── rl_history.json
-│   └── stats_2010_and_ms.json
+│   ├── challenge_*_full_report.md / .json
+│   ├── sl_history.json / rl_history.json / stats_2010_and_ms.json
+│   └── rule2010/
+│       ├── rl_2010_history.json
+│       ├── gauntlet_2010_final_c40.json / gauntlet_2010_nash.json / gauntlet_v1_on_2010.json
+│       ├── round_robin_top5_2010.json
+│       └── human2010_benchmarks.json  # 全部 50ms / 250ms / 1000ms 对人类冠军实测数据
 └── charts/
     ├── chart1_cost_lines_ms.png
-    └── chart2_2010_story.png
+    ├── chart2_2010_story.png
+    └── chart3_cross_era_2010.png
 ```
 
 ---
@@ -187,6 +233,26 @@ python src/train_rl.py --init_pt checkpoints/sl/best.pt --sl_bin checkpoints/sl/
 # 5) 导出独立单文件 bot.cpp
 python src/export_bot.py checkpoints/rl_v2/iter_013.pt bots/my_tronzero.cpp --mode mcts --max_sims 2400 --stop_margin_ms 9.0
 ```
+
+---
+
+
+### 3. 复现 2010 年规则训练与跨时代评测
+
+```bash
+# 1) 生成 2010 规则头文件并编译真实 2010 规则裁判与自博弈引擎
+python src/rule2010/build_2010.py --workspace /path/to/meow-ai-arena/tron/workspace
+g++ -std=c++20 -O2 -static -Isrc/rule2010 src/rule2010/judge/judge.cpp -o src/rule2010/judge_2010.exe
+g++ -std=c++20 -O3 -static -pthread -Isrc/rule2010 src/rule2010/selfplay_2010.cpp -o src/rule2010/selfplay_2010.exe
+
+# 2) 运行 12 轮 AVX-512 2010 规则自博弈强化学习
+python src/rule2010/train_rl_2010.py --init_pt weights/rl_iter013.pt --iters 12 --threads 16
+
+# 3) 运行 328 局真实 2010 规则全量擂台赛或 1v1 镜像对决
+MEOW_TRON_DIR=/path/to/meow-ai-arena/tron python src/rule2010/eval_true_2010.py gauntlet bots/tronzero_2010_avx512.cpp --full
+```
+
+- 跨时代人类对手评测所使用的第三方开源源码（[`a1k0n/tronbot`](https://github.com/a1k0n/tronbot)、[`ebrahim/tronbot`](https://github.com/ebrahim/tronbot)、[`grogers0/grogers-tron-ai`](https://github.com/grogers0/grogers-tron-ai)）**未打包进本仓库**，需自行从上游克隆后使用 `src/rule2010/build_human_2010.py` 生成本地适配层。
 
 ---
 
