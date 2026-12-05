@@ -2,6 +2,8 @@
 
 **用神经网络 + AlphaZero 自博弈解决 [meow-ai-arena](https://github.com/chen-006/meow-ai-arena) 第 7 集《光轮对战（Tron）》**
 
+> **GPU 大模型突破（`TronZero-GPU` / `TronNet-XL`，234.6 万参数，41.1× v3.1）**：将网络从 57K（`13×13` 局部视野）扩容 41.1× 至 **234.6 万参数 SE-ResNet + `21×21×22` 全盘双尺度宏视野**（覆盖 `43×43` 完整 12 人大图），在 RTX 5080 上通过零拷贝共享内存 + 10 档 BF16 CUDA-Graph 与软虚拟损失批量 SM-MCTS 推理，严格自限 **≤ 44.5 ms 端到端墙钟预算（0 超时）**：**单卡无争抢正式 50 ms 直面对抗 `TronZero-v3.1 (+530.7)` 全模式全面压制**——1v1 **`24-2-14` (+88.7 Elo)**、4 人局 1v3 均分 **`0.7083`（14/24 夺冠 ≈ +154 Elo）**、12 人局 1v11 均分 **`0.6326`（≈ +94 Elo）**；即便在 `challenge.py --full` 4 路并行共享单卡条件下，**12 人局仍轰出 `+271.4`（232-0-32，87.88%，较 v3.1 暴涨 +104.0 Elo！）**；仅靠 **0-ply 纯裸网络（完全不搜索）** 即暴涨 `+122.3 Elo` 至 **`+289.8`**（1v1 **`+510.4`**，50-0-2 零搜索横扫 `AstraUF` / `sparring_hard` / `DSNew` `4-0-0`！）。
+>
 > **最新突破（`TronZero-v3.1`，`+530.7 Elo`）**：在 `v1 (+458.8)` 的 57K 轻量网络基础上，新增跨回合持久化孤立最长路求解器（小腔体精确 DFS + 大腔体 Pósa 旋转/双格侧插）、全模式（1v1 / 4p / 12p）数学认证割图 `check_secure_partition`、根节点 4×4 联合矩阵极小极大反制过滤、12 人未建模高优对撞盾与 14 轮 16 线程 AVX-512 深度自博弈（4.5× 更多 12p 数据）+ BN 重校准后期 SWA（`swa_9_14`）。在官方 328 局正式完整评测（`challenge.py --full --require-cpu`）中将总分推高至 **`+530.7`（较 v1 +71.9，较原第 1 名 `AstraUF` +217.6）**：**1v1 全部 208 局 205 胜 3 平 0 负（`+787.5`，99.28% 零败绩，触及 `challenge.py` 数学全胜上限 `+827.1` 的 95.2%）**、**3～4 人局 `+344.9`（92.88%，历史新高）**、**12 人局峰值 `+200.2`（`swa_top4`）**，全程 **0 超时 / 0 不合法 / 0 崩溃**；正式 CPU 预算直面对抗 **`Gemini 4 Hydrogen (+333.3)` 24-0-0 完封**、对 `TronZero-v1` 净胜 `+107.5 ~ +147.2 Elo`。
 >
 > **2010 年规则专题（`TronZero-2010`）**：专门针对 **2010 年 Google AI Challenge 规则**（两车冲入同一格判双死/平局、无轮流抢格优先权）额外训练了原生 2010 网络，并在真实 2010 规则裁判下与当年人类开源冠军 **`a1k0n`（#1）**、**`ebrahim`（#7）**、**`grogers`（#11）** 真枪实弹对决：**同为 50 ms 时以 `59-13-8`（`+261.9 Elo`）大胜 `a1k0n`**；让 `a1k0n` 拿 7.3 倍 CPU（250 ms）仍以 `13-8-3`（`+154.1 Elo`）压制；**双边均给 2010 年完整 1 秒（1000 ms）原版预算时仍以 `10-10-4`（`+88.7 Elo`，2.5:1）击败 `a1k0n`**。
@@ -18,6 +20,8 @@
 
 | 选手 / 版本 | 评测规模 | 加权总分 | 强对手榜排名 | 1v1 (50%) | 3～4 人 (30%) | 12 人 (20%) | 最高 CPU（50ms 预算） | 超时 |
 |---|---|---:|---|---:|---:|---:|---:|---:|
+| **`TronZero-GPU`（`TronNet-XL` 2.35M，单卡无争抢 H2H*）** | **76 局正式 vs v3.1** | **`~+640*`** | **全模式碾压 v3.1** | **`+88.7` vs v3.1** | **`0.7083` (1v3 14/24 冠)** | **`0.6326` (1v11)** | **≤ 44.5 ms 墙钟** | **0** |
+| **`TronZero-GPU`（`TronNet-XL` 2.35M，`workers=4` 共享卡）** | **328 局 `--full`** | **`+517.1`** | **第 1 / 13 名** | `+734.2` *(203-2-3)* | `+318.8` *(91.7%)* | **`+271.4`** *(87.9% 新纪录!)* | **46.9 ms CPU / ≤44.5 墙钟** | **0** |
 | **`TronZero-v3.1`（`swa_9_14`，终极冠军）** | **328 局 `--full`** | **`+530.7`** | **第 1 / 13 名** | **`+787.5`** | **`+344.9`** | **`+167.4`** | **45.0 ms** | **0** |
 | `TronZero-v3`（`swa_top4`，12 人峰值版） | 328 局 `--full` | `+507.2` | 第 1 / 13 名 | `+775.8` | `+264.4` | **`+200.2`** | 44.9 ms | 0 |
 | `TronZero-v3`（`rl_v3/iter_013`） | 328 局 `--full` | `+499.3` | 第 1 / 13 名 | `+743.9` | `+298.4` | `+188.9` | 44.9 ms | 0 |
@@ -25,6 +29,7 @@
 | `TronZero-v1`（标量通用版 + SM-MCTS） | 328 局 `--full` | `+407.4` | 第 1 / 13 名 | `+615.8` | `+261.5` | `+105.3` | 42.1 ms | 0 |
 | `sparring_hard`（强档陪练参考线） | 终场官方 | `+324.4` | —（参考线） | `+467.7` | `+212.1` | `+134.6` | 21.8 ms | 0 |
 | `GPT-6 Astra (AstraUF)` | 终场官方 | `+313.1` | 第 1 名 | `+416.8` | `+240.3` | `+162.4` | 42.5 ms | 0 |
+| **`TronZero-GPU Pure`（2.35M 0-ply 裸网络，无搜索）** | **82 局** | **`+289.8`** | **第 2 / 13 名** | **`+510.4`** *(50-0-2!)* | **`+103.6`** | `+17.3` | **11.0 ms** | **0** |
 | **`TronZero Pure`（AVX-512 0-ply 裸网络，无搜索）** | **82 局** | **`+167.5`** | **第 2 / 13 名** | **`+233.8`** | **`+90.6`** | **`+117.0`** | **0.7 ms（均 0.033）** | **0** |
 | `DeepSeek V4.1 Flash (DSNew)` | 终场官方 | `+128` | 第 2～3 名 | `+277` | `+9` | `-67` | 49.1 ms | 0 |
 | `Mistral Large 4` | 终场官方 | `+120` | 第 2～3 名 | `+383` | `-160` | `-119` | 41.9 ms | 0 |
@@ -48,6 +53,14 @@
 ---
 
 ## 对比可视化
+
+### 0A. TronZero-GPU（235 万参数 SE-ResNet · RTX 5080）规模缩放、12 人局 +271.4 与单卡直面压制
+
+![TronZero-GPU 规模缩放与全模式 Elo 突破](charts/chart5_gpu_scaling_elo.png)
+
+### 0B. TronZero 全家族分模式 Elo 实力全景图（1v1 / 3～4 人 / 12 人）
+
+![TronZero 全家族分模式 Elo 实力全景图](charts/chart6_full_elo_roadmap.png)
 
 ### 0. TronZero-v3.1 (`+530.7 Elo`) 演进阶梯、328 局逐对手战绩矩阵与归因总览
 
@@ -288,6 +301,8 @@
 TronZero/
 
 ├── bots/
+│   ├── tronzero_gpu.cpp               # GPU 大模型批量 MCTS 版（TronNet-XL 2.35M，单卡全面压制 v3.1，12p +271.4）
+│   ├── tronzero_gpu_pure.cpp          # GPU 0-ply 纯裸网络版（零搜索 1v1 +510.4，总分 +289.8）
 │   ├── tronzero_v31_swa914_avx512.cpp # 终极冠军单文件提交（v3.1 + swa_9_14，+530.7，1v1 205-3-0 零负）
 │   ├── tronzero_v3_swa_avx512.cpp     # 12 人局峰值版（v3 + swa_top4，+507.2，12p +200.2）
 │   ├── tronzero_v3_iter013_avx512.cpp # v3 单点强化冠军（+499.3，对 v1 1v1 +147.2 Elo）
@@ -318,6 +333,11 @@ TronZero/
 
 │   ├── eval_2010_and_ms.py / render_charts.py
 
+│   ├── gpu/                           # TronZero-GPU（TronNet-XL 2.35M + RTX 5080 CUDA-Graph 服务 + 批量 MCTS）
+│   │   ├── model_xl.py                # 234.6 万参数 21×21×22 全盘双尺度 SE-ResNet + BN 折叠
+│   │   ├── gpu_server.py              # 零拷贝共享内存 BF16 CUDA-Graph 动态微批推理服务
+│   │   ├── nn_engine_gpu.hpp          # C++ 双尺度特征 + 软虚拟损失批量 SM-MCTS + 严格墙钟双预算
+│   │   ├── collect_v31_teacher.cpp / selfplay_gpu.cpp / train_gpu.py / export_bot_gpu.py / render_gpu_charts.py
 │   ├── v3/                            # TronZero-v3 / v3.1 引擎、深度自博弈训练与制图脚本
 │   │   ├── nn_engine_v3.hpp           # 孤立最长路求解器 + 全模式认证割图 + 4×4 反制 + 12p 对撞盾 + AVX-512
 │   │   ├── selfplay_v3.cpp            # 16 线程 v3 自博弈与评测引擎（内嵌孤立求解器）
@@ -348,6 +368,7 @@ TronZero/
 
 │   ├── rl_iter013.pt / _fp16.bin      # 本期规则 14 轮自博弈冠军权重
 
+│   ├── tronnet_xl_swa_top4_fp16.pt    # TronNet-XL 2.35M 冠军权重（FP16 紧凑格式，4.7 MB）
 │   ├── rl_v3_swa_9_14.pt / _fp16.bin  # v3.1 终极冠军权重（+530.7，BN 重校准 SWA [9,10,12,13,14]）
 │   ├── rl_v3_swa_top4.pt              # v3 12 人局峰值权重（+507.2，12p +200.2）
 │   └── rl_2010_swa_9_10.pt / _fp16.bin # 2010 规则 12 轮自博弈 + BN 重校准 SWA 冠军权重
@@ -357,6 +378,10 @@ TronZero/
 │   ├── challenge_*_full_report.md / .json
 
 │   ├── sl_history.json / rl_history.json / stats_2010_and_ms.json
+│   ├── gpu/                           # TronZero-GPU 官方 328 局、0-ply 82 局报告与 8 轮 RL 日志
+│   │   ├── challenge_gpu_full_report.md / .json
+│   │   ├── challenge_gpu_pure_report.md / .json
+│   │   └── rl_gpu_history.json
 │   ├── v3/                            # v3 / v3.1 官方 328 局报告、JSON 与 14 轮训练日志
 │   │   ├── challenge_v31_swa914_full_report.md / .json
 │   │   ├── challenge_v3_swa_full_report.md / .json
@@ -380,7 +405,9 @@ TronZero/
     ├── chart2_2010_story.png
 
     ├── chart3_cross_era_2010.png
-    └── chart4_v3_evolution.png
+    ├── chart4_v3_evolution.png
+    ├── chart5_gpu_scaling_elo.png
+    └── chart6_full_elo_roadmap.png
 
 ```
 
@@ -407,6 +434,10 @@ TronZero/
 # 支持 AVX-512 的 CPU（如 AMD Zen 4/5、Intel 冰湖等）：
 
 python challenge.py /path/to/TronZero/bots/tronzero_v31_swa914_avx512.cpp --full --require-cpu
+
+# 运行 TronZero-GPU（先在一个终端启动 GPU 推理服务，再运行评测）：
+python src/gpu/gpu_server.py --weights weights/tronnet_xl_swa_top4_fp16.pt
+python challenge.py /path/to/TronZero/bots/tronzero_gpu.cpp --full --require-cpu
 
 # 12 人局峰值版 TronZero-v3（+507.2，12p +200.2）：
 python challenge.py /path/to/TronZero/bots/tronzero_v3_swa_avx512.cpp --full --require-cpu
